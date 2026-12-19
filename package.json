@@ -1,0 +1,21 @@
+{
+  "name": "doimus-ble-presence",
+  "version": "0.1.0",
+  "description": "BLE-based home occupancy detection — scans for phones to detect who's home",
+  "license": "MIT",
+  "author": "Matteo Crippa",
+  "main": "index.js",
+  "doimus": {
+    "type": "native",
+    "test_action": "testConfig"
+  },
+  "dependencies": {
+    "@stoprocent/noble": "^2.5.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doimushome/doimus-ble-presence.git"
+  },
+  "bugs": "https://github.com/doimushome/doimus-ble-presence/issues",
+  "homepage": "https://github.com/doimushome/doimus-ble-presence#readme"
+}

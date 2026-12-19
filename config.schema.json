@@ -1,0 +1,101 @@
+{
+  "schema": {
+    "groups": {
+      "people": {
+        "title": "Who do you want to track?",
+        "description": "Each person becomes a presence sensor. Their phone needs Bluetooth switched on. iOS is detected by its Bluetooth name, which never changes."
+      }
+    },
+    "type": "object",
+    "properties": {
+      "people": {
+        "title": "People",
+        "type": "array",
+        "group": "people",
+        "description": "Add one row per person. Tap Scan next to Phone Bluetooth name to pick a nearby phone — the strongest signal is usually yours.",
+        "add": "Add Person",
+        "items": {
+          "title": "Person",
+          "type": "object",
+          "properties": {
+            "name": {
+              "title": "Name",
+              "type": "string",
+              "required": true,
+              "placeholder": "e.g. Alex",
+              "description": "Shown as the sensor in Doimus."
+            },
+            "bleName": {
+              "title": "Phone Bluetooth name",
+              "type": "string",
+              "required": true,
+              "placeholder": "e.g. Alex's iPhone",
+              "description": "The name your phone broadcasts — check Settings > Bluetooth, or tap Scan to find it. Doimus matches on this name.",
+              "discover": {
+                "action": "scanBleDevices",
+                "params": {},
+                "labelKey": "label",
+                "valueKey": "name"
+              }
+            }
+          }
+        }
+      },
+      "scanInterval": {
+        "title": "Scan Interval",
+        "type": "string",
+        "default": "1m",
+        "advanced": true,
+        "description": "How often to scan for phones.",
+        "oneOf": [
+          { "title": "Every minute", "enum": ["1m"] },
+          { "title": "Every 15 minutes", "enum": ["15m"] },
+          { "title": "Every 30 minutes", "enum": ["30m"] },
+          { "title": "Every hour", "enum": ["1h"] }
+        ]
+      },
+      "scanDuration": {
+        "title": "Scan Duration (seconds)",
+        "type": "integer",
+        "default": 10,
+        "minimum": 5,
+        "maximum": 60,
+        "advanced": true,
+        "description": "How long each Bluetooth scan lasts."
+      },
+      "rssiThreshold": {
+        "title": "Signal Threshold (dBm)",
+        "type": "integer",
+        "default": -70,
+        "minimum": -100,
+        "maximum": -40,
+        "advanced": true,
+        "description": "Signal strength above which a person counts as home; -70 suits most homes."
+      },
+      "homeDelay": {
+        "title": "Home Delay (seconds)",
+        "type": "integer",
+        "default": 5,
+        "minimum": 1,
+        "maximum": 60,
+        "advanced": true,
+        "description": "How long a phone must be seen before the person is marked home."
+      },
+      "awayDelay": {
+        "title": "Away Delay (seconds)",
+        "type": "integer",
+        "default": 120,
+        "minimum": 30,
+        "maximum": 600,
+        "advanced": true,
+        "description": "How long a phone can go unseen before the person is marked away."
+      },
+      "debug": {
+        "title": "Debug Logging",
+        "type": "boolean",
+        "default": false,
+        "advanced": true
+      }
+    }
+  }
+}
