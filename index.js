@@ -42,11 +42,7 @@ async function withProbe(fn) {
 // without looking the name up in Settings.
 async function scanBleDevices() {
   const res = await withProbe(async (probe) => {
-    const peripherals = await withTimeout(
-      probe.scan(8000),
-      10000,
-      "Scan did not finish in time",
-    );
+    const peripherals = await probe.scan(8000);
     const byName = new Map();
     for (const p of peripherals) {
       if (!p.localName) continue;
@@ -123,15 +119,11 @@ async function runScanCycle(config) {
       debugEnabled && log("debug", `${matched.name}: RSSI ${peripheral.rssi} dBm`);
     }
 
-    // Mark unseen people
+    // Mark unseen people and push state to Doimus for each tracked person
     for (const person of people) {
       if (!seenThisCycle.has(person.name)) {
         tracker.markNotSeen(person.name);
       }
-    }
-
-    // Push state to Doimus for each tracked person
-    for (const person of people) {
       pushPersonState(person.name);
     }
   } catch (err) {
